@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F4EFE6" />
+  <title>Casa de Jeicilene &amp; Elian — Metas e Compras</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            paper: 'var(--canvas)',
+            ink: 'var(--ink)',
+            muted: 'var(--muted)',
+            forest: 'var(--forest)',
+            'forest-mid': 'var(--forest-mid)',
+            brick: 'var(--brick)',
+            lamp: 'var(--gold)',
+          },
+        },
+      },
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <style>
+    :root, [data-theme="morning"] {
+      --canvas: #F4EFE6;
+      --surface: #FFFFFF;
+      --surface-glass: rgba(255, 255, 255, 0.90);
+      --surface-hover: rgba(255, 255, 255, 0.96);
+      --surface-done: rgba(248, 252, 249, 0.92);
+      --ink: #181C19;
+      --muted: #58615B;
+      --line: rgba(24, 28, 25, 0.10);
+      --forest: #143A2F;
+      --forest-mid: #1F5444;
+      --forest-soft: #E8F1ED;
+      --brick: #C45A3B;
+      --brick-soft: #FBECE7;
+      --gold: #E8B85B;
+      --hero-bg: radial-gradient(120% 100% at 100% 0%, rgba(232, 184, 91, 0.24) 0%, rgba(232, 184, 91, 0) 48%), linear-gradient(145deg, #102F26 0%, #174134 52%, #225A48 100%);
+      --modal-bg: #FFFFFF;
+      --input-bg: #F4EFE6;
+      --pill-bg: rgba(255, 255, 255, 0.88);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="afternoon"] {
+      --canvas: #F6ECE1;
+      --surface: #FFFDF9;
+      --surface-glass: rgba(255, 253, 249, 0.90);
+      --surface-hover: rgba(255, 253, 249, 0.97);
+      --surface-done: rgba(250, 248, 242, 0.92);
+      --ink: #241914;
+      --muted: #6E584D;
+      --line: rgba(36, 25, 20, 0.11);
+      --forest: #3D2B1F;
+      --forest-mid: #5A3D28;
+      --forest-soft: #F5EBE1;
+      --brick: #C4532E;
+      --brick-soft: #FDEAE3;
+      --gold: #F2B55A;
+      --hero-bg: radial-gradient(120% 100% at 100% 0%, rgba(242, 181, 90, 0.34) 0%, rgba(242, 181, 90, 0) 50%), linear-gradient(145deg, #2E1F18 0%, #5B3422 54%, #914B2F 100%);
+      --modal-bg: #FFFDF9;
+      --input-bg: #F6ECE1;
+      --pill-bg: rgba(255, 252, 247, 0.88);
+    }
+
+    [data-theme="night"] {
+      --canvas: #0E1721;
+      --surface: #172433;
+      --surface-glass: rgba(23, 36, 51, 0.84);
+      --surface-hover: rgba(29, 45, 63, 0.92);
+      --surface-done: rgba(20, 38, 42, 0.88);
+      --ink: #F2EFE9;
+      --muted: #9EB0C0;
+      --line: rgba(242, 239, 233, 0.12);
+      --forest: #245A4A;
+      --forest-mid: #317460;
+      --forest-soft: rgba(52, 211, 153, 0.14);
+      --brick: #E07A57;
+      --brick-soft: rgba(224, 122, 87, 0.16);
+      --gold: #F5CC70;
+      --hero-bg: radial-gradient(120% 100% at 100% 0%, rgba(245, 204, 112, 0.22) 0%, rgba(245, 204, 112, 0) 52%), linear-gradient(145deg, #102030 0%, #173042 52%, #1D4540 100%);
+      --modal-bg: #162230;
+      --input-bg: #0E1721;
+      --pill-bg: rgba(23, 36, 51, 0.82);
+    }
+
+    [x-cloak] { display: none !important; }
+
+    html {
+      background-color: var(--canvas);
+      color: var(--ink);
+      -webkit-tap-highlight-color: transparent;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--canvas);
+      min-height: 100svh;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .safe-bottom { padding-bottom: max(1.25rem, env(safe-area-inset-bottom)); }
+
+    /* Hero card uses explicit CSS gradient so contrast is always guaranteed */
+    .hero-surface {
+      background: var(--hero-bg);
+      box-shadow:
+        0 18px 40px -16px rgba(10, 22, 24, 0.45),
+        0 4px 12px -4px rgba(10, 22, 24, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: background 0.6s ease;
+    }
+
+    /* Glassy crisp paper card so live house canvas subtly shows around & behind */
+    .paper-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 20px -8px rgba(10, 14, 18, 0.12), 0 1px 2px rgba(10, 14, 18, 0.05);
+      transition: transform 0.26s var(--ease-spring), box-shadow 0.26s var(--ease-spring), border-color 0.2s ease, background-color 0.4s ease;
+    }
+
+    .paper-card:hover {
+      background: var(--surface-hover);
+      box-shadow: 0 12px 30px -12px rgba(10, 14, 18, 0.18), 0 2px 6px rgba(10, 14, 18, 0.06);
+      transform: translateY(-2px);
+    }
+
+    .paper-card-done {
+      background: var(--surface-done);
+      border-color: rgba(49, 116, 96, 0.28);
+    }
+
+    .modal-surface {
+      background: var(--modal-bg);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .theme-input {
+      background: var(--input-bg);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+    .theme-input:focus {
+      background: var(--surface);
+      border-color: var(--forest-mid);
+    }
+
+    .fab-shadow {
+      box-shadow: 0 14px 30px -8px rgba(20, 58, 47, 0.55), 0 4px 10px -2px rgba(20, 58, 47, 0.25);
+    }
+
+    .pressable {
+      transition: transform 0.16s var(--ease-spring), background-color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .pressable:active {
+      transform: scale(0.96);
+    }
+
+    /* Keyboard focus ring */
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--forest);
+      outline-offset: 2px;
+    }
+
+    /* Motion */
+    @keyframes fadeRise {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .enter-up {
+      animation: fadeRise 0.5s var(--ease-spring) both;
+    }
+
+    @keyframes shimmerSlide {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(260%); }
+    }
+    .bar-shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 40%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+      animation: shimmerSlide 2.6s ease-in-out infinite;
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-10px, 8px) scale(1.08); }
+    }
+    .orb-float {
+      animation: orbFloat 9s ease-in-out infinite;
+    }
+
+    @keyframes popCelebrate {
+      0% { transform: scale(1); }
+      30% { transform: scale(1.03); }
+      65% { transform: scale(0.99); }
+      100% { transform: scale(1); }
+    }
+    .animate-celebrate {
+      animation: popCelebrate 0.45s var(--ease-spring);
+    }
+
+    @keyframes confettiBurst {
+      0% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+      100% { opacity: 0; transform: translate3d(var(--tx), var(--ty), 0) rotate(var(--rot)) scale(0.45); }
+    }
+    .confetti-piece {
+      position: fixed;
+      top: 40%;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 60;
+      animation: confettiBurst 0.95s cubic-bezier(0.16, 0.84, 0.32, 1) forwards;
+    }
+
+    @keyframes skeletonShimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .skeleton {
+      background: linear-gradient(90deg, rgba(24,28,25,0.05) 25%, rgba(24,28,25,0.10) 50%, rgba(24,28,25,0.05) 75%);
+      background-size: 200% 100%;
+      animation: skeletonShimmer 1.4s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .enter-up, .bar-shimmer::after, .orb-float, .animate-celebrate, .confetti-piece, .skeleton {
+        animation: none !important;
+      }
+      * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased text-ink relative overflow-x-hidden">
+  <!-- Live Animated Architectural House Background -->
+  <canvas id="casaCanvas" aria-hidden="true" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <div
+    x-data="casaApp()"
+    x-init="init()"
+    @keydown.escape.window="closeModals()"
+    class="relative z-10 max-w-lg md:max-w-3xl mx-auto px-4 sm:px-6 pt-5 sm:pt-8 pb-56 sm:pb-52"
+  >
+
+    <!-- Editorial Header with Dynamic Greeting -->
+    <header class="enter-up flex items-center justify-between gap-3 mb-5" style="animation-delay: 0ms;">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-sm pressable" style="background: var(--forest); color: #F4EFE6;">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955a1.126 1.126 0 011.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <p class="text-[11px] sm:text-xs font-semibold text-muted flex items-center gap-1.5 truncate">
+            <span x-text="greetingIcon"></span>
+            <span x-text="greetingText"></span>
+          </p>
+          <h1 class="font-display text-xl sm:text-[26px] font-bold tracking-tight leading-tight text-ink truncate">Jeicilene &amp; Elian</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Theme cycle button (auto follows clock, tap to preview Manhã/Tarde/Noite) -->
+        <button
+          @click="cycleTheme()"
+          :title="'Tema: ' + themeLabel + ' (toque para alternar)'"
+          :aria-label="'Alternar tema. Atual: ' + themeLabel"
+          class="w-11 h-11 rounded-full flex items-center justify-center pressable cursor-pointer border text-base"
+          style="background: var(--pill-bg); color: var(--ink); border-color: var(--line); backdrop-filter: blur(8px);"
+        >
+          <span x-text="greetingIcon"></span>
+        </button>
+
+        <button
+          @click="toggleSearch()"
+          :aria-label="searchOpen ? 'Fechar busca' : 'Buscar item'"
+          class="w-11 h-11 rounded-full flex items-center justify-center pressable cursor-pointer border"
+          :style="searchOpen || searchQuery
+            ? 'background: var(--ink); color: var(--canvas); border-color: var(--ink);'
+            : 'background: var(--pill-bg); color: var(--ink); border-color: var(--line); backdrop-filter: blur(8px);'"
+        >
+          <svg x-show="!searchOpen" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+          <svg x-show="searchOpen" x-cloak class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+        <button
+          @click="openNewModal()"
+          class="hidden sm:inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full text-white text-sm font-semibold pressable cursor-pointer shadow-sm"
+          style="background: var(--forest);"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          Novo item
+        </button>
+      </div>
+    </header>
+
+    <!-- Toast -->
+    <div
+      x-show="toast.show"
+      x-cloak
+      x-transition:enter="transition ease-out duration-250"
+      x-transition:enter-start="opacity-0 -translate-y-4 scale-90"
+      x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+      x-transition:leave="transition ease-in duration-150"
+      x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+      x-transition:leave-end="opacity-0 -translate-y-3 scale-95"
+      class="fixed top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full shadow-xl text-sm font-semibold flex items-center gap-2 whitespace-nowrap text-white"
+      :style="toast.type === 'error' ? 'background:#B91C1C;' : 'background:#143A2F; border: 1px solid rgba(255,255,255,0.16);'"
+    >
+      <span x-show="toast.type === 'celebrate'" class="text-base leading-none">🎉</span>
+      <span x-show="toast.type === 'success'" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span x-text="toast.message"></span>
+    </div>
+
+    <!-- Hero Summary Card (Always high-contrast solid forest surface) -->
+    <section
+      class="enter-up hero-surface relative overflow-hidden rounded-[28px] text-white p-5 sm:p-6 mb-5"
+      style="animation-delay: 70ms;"
+      :class="heroPulse ? 'animate-celebrate' : ''"
+    >
+      <div class="orb-float pointer-events-none absolute -top-14 -right-12 w-48 h-48 rounded-full" style="background: rgba(232, 184, 91, 0.16); filter: blur(36px);"></div>
+      <div class="orb-float pointer-events-none absolute -bottom-16 -left-10 w-40 h-40 rounded-full" style="background: rgba(134, 239, 172, 0.12); filter: blur(36px); animation-delay: -4s;"></div>
+
+      <div class="relative z-10">
+        <!-- Main figure + progress pill -->
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/70">Total já investido</span>
+            <div
+              class="font-display text-3xl sm:text-[40px] font-bold tracking-tight tabular-nums leading-none mt-1.5 text-white"
+              x-text="formatBRL(displayInvested)"
+            ></div>
+          </div>
+
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold tabular-nums shrink-0" style="background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.16);">
+            <span x-text="purchasedCount + '/' + items.length"></span>
+            <span class="text-white/75">feitos</span>
+          </span>
+        </div>
+
+        <!-- Savings indicator pill -->
+        <div class="mt-4">
+          <span
+            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tabular-nums"
+            :style="savingsSummary.hasData
+              ? (savingsSummary.diff >= 0
+                ? 'background: rgba(52, 211, 153, 0.22); color: #D1FAE5; border: 1px solid rgba(110, 231, 183, 0.32);'
+                : 'background: rgba(248, 113, 113, 0.25); color: #FEE2E2; border: 1px solid rgba(252, 165, 165, 0.32);')
+              : 'background: rgba(255, 255, 255, 0.10); color: rgba(255,255,255,0.82); border: 1px solid rgba(255,255,255,0.12);'"
+          >
+            <template x-if="savingsSummary.hasData && savingsSummary.diff > 0">
+              <span>↓ Economizou <span x-text="formatBRL(savingsSummary.diff)"></span></span>
+            </template>
+            <template x-if="savingsSummary.hasData && savingsSummary.diff < 0">
+              <span>↑ Passou <span x-text="formatBRL(Math.abs(savingsSummary.diff))"></span> do est.</span>
+            </template>
+            <template x-if="savingsSummary.hasData && savingsSummary.diff === 0">
+              <span>Exatamente no estimado</span>
+            </template>
+            <template x-if="!savingsSummary.hasData">
+              <span>Economia aparece após a 1ª compra</span>
+            </template>
+          </span>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="mt-5">
+          <div class="flex items-center justify-between text-xs text-white/80 mb-1.5">
+            <span>Progresso da casa</span>
+            <span class="font-bold tabular-nums text-white" x-text="progressPercent + '%'"></span>
+          </div>
+          <div class="w-full h-2.5 rounded-full overflow-hidden" style="background: rgba(255,255,255,0.16);">
+            <div
+              class="relative h-full rounded-full transition-all duration-700 overflow-hidden"
+              :class="progressPercent > 0 ? 'bar-shimmer' : ''"
+              :style="'width:' + progressPercent + '%; background: linear-gradient(90deg, #E8B85B 0%, #A7F3D0 100%);'"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Estimated Total footer -->
+        <div class="mt-4 pt-4 flex items-end justify-between gap-3" style="border-top: 1px solid rgba(255,255,255,0.14);">
+          <div class="min-w-0">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.10em] text-white/65 block">Estimativa total</span>
+            <span class="text-sm sm:text-base font-bold tabular-nums text-white" x-text="estimatedTotalLabel"></span>
+          </div>
+          <span class="text-xs text-white/75 shrink-0 tabular-nums" x-text="estimatedSubLabel"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search Bar -->
+    <div
+      x-show="searchOpen"
+      x-cloak
+      x-transition:enter="transition ease-out duration-220"
+      x-transition:enter-start="opacity-0 -translate-y-2 scale-95"
+      x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+      x-transition:leave="transition ease-in duration-150"
+      x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+      x-transition:leave-end="opacity-0 -translate-y-2 scale-95"
+      class="mb-4"
+    >
+      <div class="relative">
+        <svg class="w-4 h-4 text-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+        </svg>
+        <input
+          type="text"
+          x-ref="searchInput"
+          x-model="searchQuery"
+          placeholder="Buscar por nome ou observação..."
+          class="w-full h-12 pl-11 pr-11 rounded-2xl bg-white text-base sm:text-sm text-ink placeholder:text-stone-400 shadow-sm focus:outline-none"
+          style="border: 1px solid var(--line);"
+        />
+        <button
+          x-show="searchQuery"
+          @click="searchQuery = ''; $refs.searchInput.focus()"
+          aria-label="Limpar busca"
+          class="w-8 h-8 rounded-full bg-stone-100 text-muted flex items-center justify-center absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Filter Pills -->
+    <nav class="enter-up flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 mb-4" style="animation-delay: 130ms;" aria-label="Filtrar itens">
+      <button
+        @click="setFilter('all')"
+        class="inline-flex items-center gap-2 h-11 px-4 rounded-full text-sm font-semibold whitespace-nowrap pressable cursor-pointer border"
+        :style="filter === 'all'
+          ? 'background: var(--ink); color: var(--canvas); border-color: var(--ink); box-shadow: 0 4px 14px -4px rgba(0,0,0,0.3);'
+          : 'background: var(--pill-bg); color: var(--ink); border-color: var(--line); backdrop-filter: blur(8px);'"
+      >
+        <span>Todos</span>
+        <span
+          class="text-xs px-1.5 py-0.5 rounded-full tabular-nums font-bold"
+          :style="filter === 'all' ? 'background: rgba(128,128,128,0.28); color: var(--canvas);' : 'background: rgba(128,128,128,0.14); color: var(--muted);'"
+          x-text="items.length"
+        ></span>
+      </button>
+
+      <button
+        @click="setFilter('pending')"
+        class="inline-flex items-center gap-2 h-11 px-4 rounded-full text-sm font-semibold whitespace-nowrap pressable cursor-pointer border"
+        :style="filter === 'pending'
+          ? 'background: var(--brick); color: #FFFFFF; border-color: var(--brick); box-shadow: 0 4px 14px -4px rgba(196,90,59,0.4);'
+          : 'background: var(--pill-bg); color: var(--ink); border-color: var(--line); backdrop-filter: blur(8px);'"
+      >
+        <span>Falta comprar</span>
+        <span
+          class="text-xs px-1.5 py-0.5 rounded-full tabular-nums font-bold"
+          :style="filter === 'pending' ? 'background: rgba(255,255,255,0.25); color: #fff;' : 'background: var(--brick-soft); color: var(--brick);'"
+          x-text="pendingCount"
+        ></span>
+      </button>
+
+      <button
+        @click="setFilter('purchased')"
+        class="inline-flex items-center gap-2 h-11 px-4 rounded-full text-sm font-semibold whitespace-nowrap pressable cursor-pointer border"
+        :style="filter === 'purchased'
+          ? 'background: var(--forest); color: #FFFFFF; border-color: var(--forest); box-shadow: 0 4px 14px -4px rgba(20,58,47,0.4);'
+          : 'background: var(--pill-bg); color: var(--ink); border-color: var(--line); backdrop-filter: blur(8px);'"
+      >
+        <span>Comprados</span>
+        <span
+          class="text-xs px-1.5 py-0.5 rounded-full tabular-nums font-bold"
+          :style="filter === 'purchased' ? 'background: rgba(255,255,255,0.22); color: #fff;' : 'background: var(--forest-soft); color: var(--forest);'"
+          x-text="purchasedCount"
+        ></span>
+      </button>
+    </nav>
+
+    <!-- Loading Skeletons -->
+    <div x-show="loading" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
+      <template x-for="n in 4" :key="n">
+        <div class="paper-card rounded-3xl p-5">
+          <div class="h-6 w-24 skeleton rounded-full mb-3.5"></div>
+          <div class="h-5 w-3/4 skeleton rounded-lg mb-2"></div>
+          <div class="h-4 w-1/2 skeleton rounded-lg mb-4"></div>
+          <div class="h-14 w-full skeleton rounded-2xl"></div>
+        </div>
+      </template>
+    </div>
+
+    <!-- Error State -->
+    <div x-show="!loading && loadError" x-cloak class="enter-up bg-red-50 rounded-3xl border border-red-200 p-6 text-center">
+      <p class="text-sm text-red-800 font-semibold" x-text="loadError"></p>
+      <button
+        @click="fetchItems()"
+        class="mt-3 h-11 px-5 rounded-full bg-white border border-red-200 text-sm font-semibold text-red-800 pressable cursor-pointer"
+      >
+        Tentar novamente
+      </button>
+    </div>
+
+    <!-- Empty State -->
+    <div
+      x-show="!loading && !loadError && filteredItems.length === 0"
+      x-cloak
+      class="enter-up paper-card rounded-3xl px-6 py-12 text-center border-dashed"
+    >
+      <div class="w-14 h-14 rounded-2xl mx-auto flex items-center justify-center mb-3.5" style="background: var(--forest-soft); color: var(--forest);">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955a1.126 1.126 0 011.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75" />
+        </svg>
+      </div>
+      <p class="font-display text-xl font-bold text-ink" x-text="emptyTitle"></p>
+      <p class="text-muted text-sm mt-1.5 max-w-xs mx-auto" x-text="emptySubtitle"></p>
+      <button
+        x-show="searchQuery"
+        @click="searchQuery = ''"
+        class="mt-5 h-11 px-5 rounded-full text-white text-sm font-semibold pressable cursor-pointer"
+        style="background: var(--ink);"
+      >
+        Limpar busca
+      </button>
+      <button
+        x-show="!searchQuery && filter === 'all'"
+        @click="openNewModal()"
+        class="mt-5 h-11 px-5 rounded-full text-white text-sm font-semibold pressable cursor-pointer"
+        style="background: var(--forest);"
+      >
+        + Adicionar primeiro item
+      </button>
+    </div>
+
+    <!-- Items Grid -->
+    <section
+      x-show="!loading && !loadError && filteredItems.length > 0"
+      x-cloak
+      :key="listAnimKey"
+      class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4"
+    >
+      <template x-for="(item, idx) in filteredItems" :key="item.id">
+        <article
+          class="enter-up paper-card rounded-3xl p-5 flex flex-col justify-between"
+          :class="item.purchased ? 'paper-card-done' : ''"
+          :style="'animation-delay: ' + Math.min(idx * 50, 260) + 'ms;'"
+        >
+          <div>
+            <!-- Status + actions -->
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <template x-if="!item.purchased">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold" style="background: var(--brick-soft); color: var(--brick);">
+                    <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background: var(--brick);"></span>
+                    Planejado
+                  </span>
+                </template>
+                <template x-if="item.purchased">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold" style="background: var(--forest-soft); color: var(--forest);">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                    </svg>
+                    Comprado<span x-show="item.purchase_date" class="font-medium opacity-75 tabular-nums" x-text="' · ' + formatDate(item.purchase_date)"></span>
+                  </span>
+                </template>
+              </div>
+
+              <div class="flex items-center gap-0.5 shrink-0">
+                <button
+                  @click="openEditModal(item)"
+                  aria-label="Editar item"
+                  class="w-10 h-10 rounded-full flex items-center justify-center text-stone-400 hover:text-ink hover:bg-stone-100 pressable cursor-pointer"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z" />
+                  </svg>
+                </button>
+                <button
+                  @click="confirmDelete(item)"
+                  aria-label="Excluir item"
+                  class="w-10 h-10 rounded-full flex items-center justify-center text-stone-400 hover:text-red-600 hover:bg-red-50 pressable cursor-pointer"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Title -->
+            <h2 class="font-display text-[19px] font-semibold text-ink leading-snug tracking-tight" x-text="item.name"></h2>
+
+            <!-- Notes -->
+            <p
+              x-show="item.notes"
+              class="mt-1.5 text-sm text-muted leading-relaxed whitespace-pre-line"
+              x-text="item.notes"
+            ></p>
+
+            <!-- Price Surface -->
+            <div
+              class="mt-4 rounded-2xl p-3.5"
+              :style="item.purchased && item.actual_price !== null
+                ? 'background: var(--forest-soft); border: 1px solid rgba(31,84,68,0.14);'
+                : 'background: var(--canvas); border: 1px solid rgba(24,28,25,0.06);'"
+            >
+              <div class="flex items-baseline justify-between gap-2">
+                <span class="text-xs font-medium text-muted" x-text="item.price_type === 'range' ? 'Faixa estimada' : 'Valor estimado'"></span>
+                <span
+                  class="tabular-nums"
+                  :class="item.purchased && item.actual_price !== null ? 'text-xs font-semibold text-muted line-through' : 'text-base font-extrabold text-ink'"
+                  x-text="formatEstimate(item)"
+                ></span>
+              </div>
+
+              <template x-if="item.purchased && item.actual_price !== null">
+                <div class="mt-2.5 pt-2.5 flex items-center justify-between gap-2 flex-wrap" style="border-top: 1px solid rgba(31,84,68,0.14);">
+                  <div>
+                    <span class="text-[11px] font-semibold uppercase tracking-wide block" style="color: var(--forest-mid);">Valor pago</span>
+                    <span class="text-lg font-extrabold tabular-nums leading-tight" style="color: var(--forest);" x-text="formatBRL(item.actual_price)"></span>
+                  </div>
+                  <span
+                    class="text-xs font-bold px-2.5 py-1 rounded-full tabular-nums"
+                    :class="getItemDiff(item) > 0
+                      ? 'bg-emerald-100 text-emerald-900'
+                      : (getItemDiff(item) < 0 ? 'bg-red-100 text-red-800' : 'bg-stone-200 text-ink')"
+                    x-text="formatDiffBadge(getItemDiff(item))"
+                  ></span>
+                </div>
+              </template>
+            </div>
+          </div>
+
+          <!-- Action Row -->
+          <div class="mt-4 flex items-center gap-2" x-show="!item.purchased || item.link">
+            <template x-if="!item.purchased">
+              <button
+                @click="openQuickBuy(item)"
+                class="flex-1 h-11 inline-flex items-center justify-center gap-1.5 px-4 rounded-2xl text-white text-sm font-semibold pressable cursor-pointer"
+                style="background: var(--forest);"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+                Marcar comprado
+              </button>
+            </template>
+
+            <template x-if="item.link">
+              <a
+                :href="item.link"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="h-11 inline-flex items-center justify-center gap-1.5 px-4 rounded-2xl bg-stone-100 hover:bg-stone-200 text-ink text-sm font-semibold pressable"
+                :class="item.purchased ? 'flex-1' : 'shrink-0'"
+              >
+                <span x-text="item.purchased ? 'Ver link de referência' : 'Ver loja'"></span>
+                <svg class="w-3.5 h-3.5 text-muted" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                </svg>
+              </a>
+            </template>
+          </div>
+        </article>
+      </template>
+    </section>
+
+    <!-- Mobile FAB -->
+    <div
+      class="sm:hidden fixed bottom-5 right-4 z-30 safe-bottom"
+      x-show="!modalOpen && deleteTarget === null"
+      x-transition:enter="transition ease-out duration-250"
+      x-transition:enter-start="opacity-0 translate-y-6 scale-75"
+      x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+      x-transition:leave="transition ease-in duration-150"
+      x-transition:leave-start="opacity-100 scale-100"
+      x-transition:leave-end="opacity-0 scale-75"
+    >
+      <button
+        @click="openNewModal()"
+        aria-label="Adicionar novo item"
+        class="h-14 inline-flex items-center gap-2 pl-4 pr-5 rounded-full text-white text-sm font-bold fab-shadow pressable cursor-pointer"
+        style="background: var(--forest);"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+        </svg>
+        <span>Novo item</span>
+      </button>
+    </div>
+
+    <!-- Bottom Sheet / Modal -->
+    <div
+      x-show="modalOpen"
+      x-cloak
+      class="fixed inset-0 z-40 flex items-end sm:items-center justify-center p-0 sm:p-4"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div
+        x-show="modalOpen"
+        x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
+        x-transition:leave="transition ease-in duration-150"
+        x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0"
+        @click="modalOpen = false"
+        class="fixed inset-0 bg-stone-950/50 backdrop-blur-sm"
+      ></div>
+
+      <div
+        x-show="modalOpen"
+        x-transition:enter="transition ease-out duration-300"
+        x-transition:enter-start="opacity-0 translate-y-full sm:translate-y-6 sm:scale-95"
+        x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+        x-transition:leave="transition ease-in duration-180"
+        x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+        x-transition:leave-end="opacity-0 translate-y-full sm:translate-y-6 sm:scale-95"
+        :style="dragY > 0 ? 'transform: translateY(' + dragY + 'px); transition: none;' : ''"
+        class="relative z-10 w-full sm:max-w-md modal-surface rounded-t-[28px] sm:rounded-[28px] shadow-2xl max-h-[92vh] flex flex-col overflow-hidden"
+      >
+        <div
+          @touchstart="onSheetTouchStart($event)"
+          @touchmove="onSheetTouchMove($event)"
+          @touchend="onSheetTouchEnd()"
+          class="sm:hidden flex justify-center pt-3 pb-2 shrink-0 touch-none cursor-grab"
+        >
+          <div class="w-10 h-1.5 rounded-full bg-stone-200"></div>
+        </div>
+
+        <div class="flex items-center justify-between px-5 sm:px-6 pt-1 sm:pt-5 pb-3 border-b border-stone-100 shrink-0">
+          <h3
+            class="font-display text-xl font-bold text-ink"
+            x-text="quickBuyMode ? 'Registrar compra' : (form.id ? 'Editar item' : 'Novo item da casa')"
+          ></h3>
+          <button
+            @click="modalOpen = false"
+            aria-label="Fechar"
+            class="w-10 h-10 rounded-full bg-stone-100 hover:bg-stone-200 text-muted flex items-center justify-center pressable cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <form @submit.prevent="saveItem()" class="flex-1 overflow-y-auto px-5 sm:px-6 py-5 space-y-4">
+          <div
+            x-show="formError"
+            x-cloak
+            class="p-3.5 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-sm font-medium"
+            x-text="formError"
+          ></div>
+
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wide text-muted mb-1.5">O que queremos comprar? *</label>
+            <input
+              type="text"
+              x-ref="nameInput"
+              x-model="form.name"
+              required
+              placeholder="Ex: Sofá retrátil 3 lugares"
+              class="w-full h-12 px-4 rounded-2xl text-base sm:text-sm text-ink placeholder:text-stone-400 focus:outline-none focus:bg-white transition-all"
+              style="background: var(--canvas); border: 1px solid var(--line);"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wide text-muted mb-1.5">Estimativa de preço</label>
+            <div class="grid grid-cols-2 gap-1 p-1 rounded-2xl" style="background: var(--canvas);">
+              <button
+                type="button"
+                @click="form.price_type = 'fixed'; form.est_max = ''"
+                class="h-11 rounded-xl text-sm font-semibold transition-all cursor-pointer"
+                :class="form.price_type === 'fixed' ? 'bg-white text-ink shadow-sm' : 'text-muted hover:text-ink'"
+              >
+                Valor fixo
+              </button>
+              <button
+                type="button"
+                @click="form.price_type = 'range'"
+                class="h-11 rounded-xl text-sm font-semibold transition-all cursor-pointer"
+                :class="form.price_type === 'range' ? 'bg-white text-ink shadow-sm' : 'text-muted hover:text-ink'"
+              >
+                Faixa (Mín - Máx)
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="grid gap-3" :class="form.price_type === 'range' ? 'grid-cols-2' : 'grid-cols-1'">
+              <div>
+                <label class="block text-xs font-medium text-muted mb-1" x-text="form.price_type === 'range' ? 'Mínimo (R$) *' : 'Valor estimado (R$) *'"></label>
+                <input
+                  type="number"
+                  inputmode="decimal"
+                  step="0.01"
+                  min="0"
+                  x-model="form.est_min"
+                  required
+                  placeholder="0,00"
+                  class="w-full h-12 px-4 rounded-2xl text-base sm:text-sm font-semibold tabular-nums text-ink focus:outline-none focus:bg-white"
+                  style="background: var(--canvas); border: 1px solid var(--line);"
+                />
+              </div>
+              <div x-show="form.price_type === 'range'" x-cloak>
+                <label class="block text-xs font-medium text-muted mb-1">Máximo (R$) *</label>
+                <input
+                  type="number"
+                  inputmode="decimal"
+                  step="0.01"
+                  min="0"
+                  x-model="form.est_max"
+                  :required="form.price_type === 'range'"
+                  placeholder="0,00"
+                  class="w-full h-12 px-4 rounded-2xl text-base sm:text-sm font-semibold tabular-nums text-ink focus:outline-none focus:bg-white"
+                  style="background: var(--canvas); border: 1px solid var(--line);"
+                />
+              </div>
+            </div>
+            <p
+              x-show="form.price_type === 'range' && form.est_min !== '' && form.est_max !== '' && Number(form.est_max) >= Number(form.est_min)"
+              x-cloak
+              class="text-xs text-muted mt-1.5 tabular-nums"
+            >
+              Média de referência: <span class="font-bold text-ink" x-text="formatBRL((Number(form.est_min) + Number(form.est_max)) / 2)"></span>
+            </p>
+          </div>
+
+          <div
+            class="p-4 rounded-2xl transition-all space-y-3.5"
+            :style="form.purchased
+              ? 'background: var(--forest-soft); border: 1px solid rgba(31,84,68,0.22);'
+              : 'background: var(--canvas); border: 1px solid var(--line);'"
+          >
+            <label class="flex items-center justify-between gap-3 cursor-pointer select-none min-h-[28px]">
+              <div>
+                <span class="text-sm font-semibold text-ink block">Já comprei este item</span>
+                <span class="text-xs text-muted">Registrar valor real pago e data</span>
+              </div>
+              <input
+                type="checkbox"
+                x-model="form.purchased"
+                @change="onTogglePurchased()"
+                class="w-5 h-5 rounded-md cursor-pointer shrink-0"
+                style="accent-color: var(--forest);"
+              />
+            </label>
+
+            <div x-show="form.purchased" x-cloak class="space-y-3 pt-1">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold mb-1" style="color: var(--forest);">Preço real pago (R$)</label>
+                  <input
+                    type="number"
+                    x-ref="actualPriceInput"
+                    inputmode="decimal"
+                    step="0.01"
+                    min="0"
+                    x-model="form.actual_price"
+                    placeholder="0,00"
+                    class="w-full h-11 px-3.5 rounded-xl bg-white text-base sm:text-sm font-semibold tabular-nums text-ink focus:outline-none"
+                    style="border: 1px solid rgba(31,84,68,0.25);"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold mb-1" style="color: var(--forest);">Data da compra</label>
+                  <input
+                    type="date"
+                    x-model="form.purchase_date"
+                    class="w-full h-11 px-3.5 rounded-xl bg-white text-base sm:text-sm tabular-nums text-ink focus:outline-none"
+                    style="border: 1px solid rgba(31,84,68,0.25);"
+                  />
+                </div>
+              </div>
+
+              <div x-show="form.est_min !== ''" class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] text-muted mr-0.5">Atalho:</span>
+                <button
+                  type="button"
+                  @click="form.actual_price = Number(form.est_min)"
+                  class="px-3 py-1.5 rounded-full bg-white text-[11px] font-semibold pressable cursor-pointer"
+                  style="color: var(--forest); border: 1px solid rgba(31,84,68,0.22);"
+                  x-text="form.price_type === 'range' ? 'Usar mín.' : 'Usar estimado'"
+                ></button>
+                <button
+                  x-show="form.price_type === 'range' && form.est_max !== ''"
+                  type="button"
+                  @click="form.actual_price = Math.round(((Number(form.est_min) + Number(form.est_max)) / 2) * 100) / 100"
+                  class="px-3 py-1.5 rounded-full bg-white text-[11px] font-semibold pressable cursor-pointer"
+                  style="color: var(--forest); border: 1px solid rgba(31,84,68,0.22);"
+                >
+                  Usar média
+                </button>
+                <button
+                  type="button"
+                  @click="form.purchase_date = todayISO()"
+                  class="px-3 py-1.5 rounded-full bg-white text-[11px] font-semibold pressable cursor-pointer"
+                  style="color: var(--forest); border: 1px solid rgba(31,84,68,0.22);"
+                >
+                  Hoje
+                </button>
+              </div>
+
+              <div
+                x-show="liveFormDiff !== null"
+                x-cloak
+                class="px-3 py-2 rounded-xl text-xs font-semibold tabular-nums"
+                :class="liveFormDiff > 0 ? 'bg-emerald-100 text-emerald-900' : (liveFormDiff < 0 ? 'bg-red-100 text-red-800' : 'bg-stone-200 text-ink')"
+                x-text="liveFormDiff > 0 ? '🎉 Economia de ' + formatBRL(liveFormDiff) + ' sobre a referência!' : (liveFormDiff < 0 ? 'Acima da referência em ' + formatBRL(Math.abs(liveFormDiff)) : 'Exatamente igual à referência estimada.')"
+              ></div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wide text-muted mb-1.5">
+              Link de referência <span class="font-normal normal-case opacity-75">(opcional)</span>
+            </label>
+            <input
+              type="url"
+              x-model="form.link"
+              placeholder="https://..."
+              class="w-full h-12 px-4 rounded-2xl text-base sm:text-sm text-ink placeholder:text-stone-400 focus:outline-none focus:bg-white"
+              style="background: var(--canvas); border: 1px solid var(--line);"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wide text-muted mb-1.5">
+              Observações <span class="font-normal normal-case opacity-75">(opcional)</span>
+            </label>
+            <textarea
+              rows="3"
+              x-model="form.notes"
+              placeholder="Modelo, medidas, voltagem, BTUs, cor..."
+              class="w-full px-4 py-3 rounded-2xl text-base sm:text-sm text-ink placeholder:text-stone-400 focus:outline-none focus:bg-white resize-none"
+              style="background: var(--canvas); border: 1px solid var(--line);"
+            ></textarea>
+          </div>
+
+          <div class="pt-2 safe-bottom flex items-center gap-2.5">
+            <button
+              type="button"
+              @click="modalOpen = false"
+              class="h-12 px-5 rounded-2xl bg-stone-100 hover:bg-stone-200 text-sm font-semibold text-ink pressable cursor-pointer"
+            >
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              :disabled="saving"
+              class="flex-1 h-12 rounded-2xl disabled:opacity-60 text-white text-sm font-bold pressable cursor-pointer flex items-center justify-center gap-2"
+              style="background: var(--forest);"
+            >
+              <svg x-show="saving" class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+              </svg>
+              <span x-text="saving ? 'Salvando...' : (quickBuyMode ? 'Confirmar compra' : (form.id ? 'Salvar alterações' : 'Adicionar à lista'))"></span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div
+      x-show="deleteTarget !== null"
+      x-cloak
+      class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div
+        x-show="deleteTarget !== null"
+        x-transition.opacity
+        @click="deleteTarget = null"
+        class="fixed inset-0 bg-stone-950/50 backdrop-blur-sm"
+      ></div>
+      <div
+        x-show="deleteTarget !== null"
+        x-transition:enter="transition ease-out duration-220"
+        x-transition:enter-start="opacity-0 translate-y-8 sm:scale-95"
+        x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+        x-transition:leave="transition ease-in duration-150"
+        x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+        x-transition:leave-end="opacity-0 translate-y-6 sm:scale-95"
+        class="relative z-10 w-full max-w-sm modal-surface rounded-[28px] shadow-2xl p-6 text-center"
+      >
+        <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-600 mx-auto flex items-center justify-center mb-3">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+          </svg>
+        </div>
+        <h3 class="font-display text-xl font-bold text-ink">Remover da lista?</h3>
+        <p class="text-sm text-muted mt-1">
+          Deseja excluir <span class="font-semibold text-ink" x-text="deleteTarget?.name"></span>? Essa ação não pode ser desfeita.
+        </p>
+        <div class="grid grid-cols-2 gap-2.5 mt-5">
+          <button
+            @click="deleteTarget = null"
+            class="h-11 rounded-2xl bg-stone-100 hover:bg-stone-200 text-sm font-semibold text-ink pressable cursor-pointer"
+          >
+            Cancelar
+          </button>
+          <button
+            @click="executeDelete()"
+            :disabled="deleting"
+            class="h-11 rounded-2xl bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white text-sm font-semibold pressable cursor-pointer"
+          >
+            <span x-text="deleting ? 'Excluindo...' : 'Excluir'"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function casaApp() {
+      return {
+        items: [],
+        loading: true,
+        loadError: '',
+        filter: 'all',
+        listAnimKey: 0,
+        searchOpen: false,
+        searchQuery: '',
+        modalOpen: false,
+        quickBuyMode: false,
+        wasPurchasedBeforeEdit: false,
+        saving: false,
+        formError: '',
+        deleteTarget: null,
+        deleting: false,
+        displayInvested: 0,
+        investedAnimFrame: null,
+        heroPulse: false,
+        dragStartY: null,
+        dragY: 0,
+        toast: { show: false, message: '', type: 'success', timer: null },
+        theme: 'morning',
+        form: {
+          id: null,
+          name: '',
+          price_type: 'fixed',
+          est_min: '',
+          est_max: '',
+          purchased: false,
+          actual_price: '',
+          purchase_date: '',
+          link: '',
+          notes: '',
+        },
+
+        detectThemeByHour() {
+          const h = new Date().getHours();
+          if (h >= 5 && h < 12) return 'morning';
+          if (h >= 12 && h < 18) return 'afternoon';
+          return 'night';
+        },
+
+        applyTheme(mode) {
+          this.theme = mode;
+          document.documentElement.setAttribute('data-theme', mode);
+          window.__CASA_THEME__ = mode;
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', mode === 'night' ? '#0E1721' : (mode === 'afternoon' ? '#F6ECE1' : '#F4EFE6'));
+          }
+        },
+
+        cycleTheme() {
+          const order = ['morning', 'afternoon', 'night'];
+          const next = order[(order.indexOf(this.theme) + 1) % order.length];
+          this.applyTheme(next);
+          this.showToast(`Tema: ${this.themeLabel}`);
+        },
+
+        get greetingText() {
+          if (this.theme === 'morning') return 'Bom dia,';
+          if (this.theme === 'afternoon') return 'Boa tarde,';
+          return 'Boa noite,';
+        },
+
+        get greetingIcon() {
+          if (this.theme === 'morning') return '☀️';
+          if (this.theme === 'afternoon') return '🌤️';
+          return '🌙';
+        },
+
+        get themeLabel() {
+          if (this.theme === 'morning') return 'Manhã';
+          if (this.theme === 'afternoon') return 'Tarde';
+          return 'Noite';
+        },
+
+        async init() {
+          this.applyTheme(this.detectThemeByHour());
+          this.$watch('modalOpen', (open) => this.syncBodyScroll(open || this.deleteTarget !== null));
+          this.$watch('deleteTarget', (val) => this.syncBodyScroll(this.modalOpen || val !== null));
+          await this.fetchItems();
+        },
+
+        syncBodyScroll(locked) {
+          document.body.style.overflow = locked ? 'hidden' : '';
+        },
+
+        toggleSearch() {
+          this.searchOpen = !this.searchOpen;
+          if (this.searchOpen) this.$nextTick(() => this.$refs.searchInput?.focus());
+          else this.searchQuery = '';
+        },
+
+        setFilter(next) {
+          if (this.filter === next) return;
+          this.filter = next;
+          this.listAnimKey++;
+        },
+
+        animateInvestedTo(target) {
+          if (this.investedAnimFrame) cancelAnimationFrame(this.investedAnimFrame);
+          const start = this.displayInvested;
+          const delta = target - start;
+          if (Math.abs(delta) < 0.01) {
+            this.displayInvested = target;
+            return;
+          }
+          const duration = 550;
+          const startTime = performance.now();
+          const step = (now) => {
+            const t = Math.min((now - startTime) / duration, 1);
+            const eased = 1 - Math.pow(1 - t, 3);
+            this.displayInvested = start + delta * eased;
+            if (t < 1) this.investedAnimFrame = requestAnimationFrame(step);
+            else this.displayInvested = target;
+          };
+          this.investedAnimFrame = requestAnimationFrame(step);
+        },
+
+        fireConfetti() {
+          const colors = ['#143A2F', '#1F5444', '#E8B85B', '#C45A3B', '#6EE7B7'];
+          for (let i = 0; i < 28; i++) {
+            const el = document.createElement('span');
+            el.className = 'confetti-piece';
+            const angle = (Math.PI * 2 * i) / 28 + (Math.random() - 0.5) * 0.4;
+            const distance = 90 + Math.random() * 140;
+            el.style.backgroundColor = colors[i % colors.length];
+            el.style.setProperty('--tx', (Math.cos(angle) * distance).toFixed(1) + 'px');
+            el.style.setProperty('--ty', (Math.sin(angle) * distance - 45).toFixed(1) + 'px');
+            el.style.setProperty('--rot', ((Math.random() - 0.5) * 720).toFixed(0) + 'deg');
+            if (i % 3 === 0) el.style.borderRadius = '999px';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 1000);
+          }
+          this.heroPulse = false;
+          requestAnimationFrame(() => {
+            this.heroPulse = true;
+            setTimeout(() => { this.heroPulse = false; }, 500);
+          });
+        },
+
+        onSheetTouchStart(e) {
+          this.dragStartY = e.touches[0].clientY;
+          this.dragY = 0;
+        },
+
+        onSheetTouchMove(e) {
+          if (this.dragStartY === null) return;
+          const delta = e.touches[0].clientY - this.dragStartY;
+          this.dragY = delta > 0 ? delta : 0;
+        },
+
+        onSheetTouchEnd() {
+          if (this.dragY > 95) this.modalOpen = false;
+          this.dragStartY = null;
+          this.dragY = 0;
+        },
+
+        async fetchItems() {
+          this.loading = true;
+          this.loadError = '';
+          try {
+            const res = await fetch('/api/items');
+            if (!res.ok) throw new Error('Falha ao carregar os itens.');
+            this.items = await res.json();
+            this.animateInvestedTo(this.totalInvested);
+          } catch (err) {
+            this.loadError = err.message || 'Erro ao conectar com o servidor.';
+          } finally {
+            this.loading = false;
+          }
+        },
+
+        get pendingCount() {
+          return this.items.filter(i => !i.purchased).length;
+        },
+
+        get purchasedCount() {
+          return this.items.filter(i => i.purchased).length;
+        },
+
+        get progressPercent() {
+          if (this.items.length === 0) return 0;
+          return Math.round((this.purchasedCount / this.items.length) * 100);
+        },
+
+        get filteredItems() {
+          let list = this.items;
+          if (this.filter === 'pending') list = list.filter(i => !i.purchased);
+          else if (this.filter === 'purchased') list = list.filter(i => i.purchased);
+          const q = this.searchQuery.trim().toLowerCase();
+          if (q) {
+            list = list.filter(i =>
+              (i.name || '').toLowerCase().includes(q) ||
+              (i.notes || '').toLowerCase().includes(q)
+            );
+          }
+          return list;
+        },
+
+        get estimatedMinTotal() {
+          return this.items.reduce((sum, i) => sum + Number(i.est_min || 0), 0);
+        },
+
+        get estimatedMaxTotal() {
+          return this.items.reduce((sum, i) => {
+            const max = i.price_type === 'range' && i.est_max !== null ? i.est_max : i.est_min;
+            return sum + Number(max || 0);
+          }, 0);
+        },
+
+        get estimatedTotalLabel() {
+          if (this.items.length === 0) return this.formatBRL(0);
+          if (this.estimatedMinTotal === this.estimatedMaxTotal) return this.formatBRL(this.estimatedMinTotal);
+          return `${this.formatBRL(this.estimatedMinTotal)} – ${this.formatBRL(this.estimatedMaxTotal)}`;
+        },
+
+        get estimatedSubLabel() {
+          if (this.items.length === 0) return '';
+          if (this.estimatedMinTotal === this.estimatedMaxTotal) {
+            return `${this.items.length} ${this.items.length === 1 ? 'item' : 'itens'}`;
+          }
+          return `Média ${this.formatBRL((this.estimatedMinTotal + this.estimatedMaxTotal) / 2)}`;
+        },
+
+        get totalInvested() {
+          return this.items
+            .filter(i => i.purchased && i.actual_price !== null)
+            .reduce((sum, i) => sum + Number(i.actual_price || 0), 0);
+        },
+
+        get savingsSummary() {
+          const comparable = this.items.filter(i => i.purchased && i.actual_price !== null);
+          if (comparable.length === 0) return { hasData: false, diff: 0 };
+          return { hasData: true, diff: comparable.reduce((sum, i) => sum + this.getItemDiff(i), 0) };
+        },
+
+        get liveFormDiff() {
+          if (!this.form.purchased || this.form.actual_price === '' || this.form.est_min === '') return null;
+          const min = Number(this.form.est_min);
+          const max = this.form.price_type === 'range' && this.form.est_max !== '' ? Number(this.form.est_max) : min;
+          const actual = Number(this.form.actual_price);
+          if (!Number.isFinite(min) || !Number.isFinite(max) || !Number.isFinite(actual)) return null;
+          return (min + max) / 2 - actual;
+        },
+
+        get emptyTitle() {
+          if (this.searchQuery) return 'Nada encontrado';
+          if (this.filter === 'pending') return 'Tudo pronto por aqui!';
+          if (this.filter === 'purchased') return 'Nenhuma compra registrada';
+          return 'Sua lista está vazia';
+        },
+
+        get emptySubtitle() {
+          if (this.searchQuery) return `Nenhum item combina com "${this.searchQuery}".`;
+          if (this.filter === 'pending') return 'Nenhum item pendente para comprar no momento.';
+          if (this.filter === 'purchased') return 'Quando marcar um item como comprado, ele aparece aqui.';
+          return 'Adicione móveis, equipamentos e metas para acompanhar tudo em um só lugar.';
+        },
+
+        getReferenceEstimate(item) {
+          if (item.price_type === 'range' && item.est_max !== null) {
+            return (Number(item.est_min) + Number(item.est_max)) / 2;
+          }
+          return Number(item.est_min);
+        },
+
+        getItemDiff(item) {
+          return this.getReferenceEstimate(item) - Number(item.actual_price);
+        },
+
+        formatDiffBadge(diff) {
+          const rounded = Math.round(diff * 100) / 100;
+          if (rounded > 0) return `Economizou ${this.formatBRL(rounded)}`;
+          if (rounded < 0) return `+ ${this.formatBRL(Math.abs(rounded))} acima`;
+          return 'No estimado';
+        },
+
+        formatBRL(value) {
+          return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(value || 0));
+        },
+
+        formatEstimate(item) {
+          if (item.price_type === 'range' && item.est_max !== null) {
+            return `${this.formatBRL(item.est_min)} a ${this.formatBRL(item.est_max)}`;
+          }
+          return this.formatBRL(item.est_min);
+        },
+
+        formatDate(isoDate) {
+          if (!isoDate) return '';
+          const [y, m, d] = isoDate.split('-');
+          return y && m && d ? `${d}/${m}/${y}` : isoDate;
+        },
+
+        todayISO() {
+          const now = new Date();
+          return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        },
+
+        resetForm() {
+          this.formError = '';
+          this.quickBuyMode = false;
+          this.wasPurchasedBeforeEdit = false;
+          this.form = {
+            id: null, name: '', price_type: 'fixed', est_min: '', est_max: '',
+            purchased: false, actual_price: '', purchase_date: '', link: '', notes: '',
+          };
+        },
+
+        openNewModal() {
+          this.resetForm();
+          this.modalOpen = true;
+          setTimeout(() => this.$refs.nameInput?.focus(), 220);
+        },
+
+        openEditModal(item) {
+          this.formError = '';
+          this.quickBuyMode = false;
+          this.wasPurchasedBeforeEdit = Boolean(item.purchased);
+          this.form = {
+            id: item.id, name: item.name, price_type: item.price_type,
+            est_min: item.est_min, est_max: item.est_max ?? '',
+            purchased: Boolean(item.purchased), actual_price: item.actual_price ?? '',
+            purchase_date: item.purchase_date ?? '', link: item.link ?? '', notes: item.notes ?? '',
+          };
+          this.modalOpen = true;
+        },
+
+        openQuickBuy(item) {
+          this.openEditModal(item);
+          this.quickBuyMode = true;
+          this.form.purchased = true;
+          if (!this.form.purchase_date) this.form.purchase_date = this.todayISO();
+          if (this.form.actual_price === '') {
+            this.form.actual_price = Math.round(this.getReferenceEstimate(item) * 100) / 100;
+          }
+          setTimeout(() => this.$refs.actualPriceInput?.focus(), 240);
+        },
+
+        onTogglePurchased() {
+          if (this.form.purchased && !this.form.purchase_date) {
+            this.form.purchase_date = this.todayISO();
+          }
+        },
+
+        closeModals() {
+          this.modalOpen = false;
+          this.deleteTarget = null;
+        },
+
+        async saveItem() {
+          this.formError = '';
+          if (!this.form.name.trim()) {
+            this.formError = 'Informe o nome do item.';
+            return;
+          }
+          if (this.form.price_type === 'range' && Number(this.form.est_max) < Number(this.form.est_min)) {
+            this.formError = 'O valor máximo deve ser maior ou igual ao valor mínimo.';
+            return;
+          }
+          this.saving = true;
+          const newlyPurchased = this.form.purchased && !this.wasPurchasedBeforeEdit;
+
+          try {
+            const payload = {
+              name: this.form.name.trim(),
+              price_type: this.form.price_type,
+              est_min: Number(this.form.est_min),
+              est_max: this.form.price_type === 'range' ? Number(this.form.est_max) : null,
+              purchased: this.form.purchased ? 1 : 0,
+              actual_price: this.form.purchased && this.form.actual_price !== '' ? Number(this.form.actual_price) : null,
+              purchase_date: this.form.purchased && this.form.purchase_date ? this.form.purchase_date : null,
+              link: this.form.link.trim() || null,
+              notes: this.form.notes.trim() || null,
+            };
+            const isEdit = Boolean(this.form.id);
+            const res = await fetch(isEdit ? `/api/items/${this.form.id}` : '/api/items', {
+              method: isEdit ? 'PUT' : 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || 'Erro ao salvar item.');
+
+            this.modalOpen = false;
+            await this.fetchItems();
+            if (newlyPurchased) {
+              this.fireConfetti();
+              this.showToast('Mais uma conquista pra casa!', 'celebrate');
+            } else {
+              this.showToast(isEdit ? 'Item atualizado!' : 'Item adicionado à lista!');
+            }
+          } catch (err) {
+            this.formError = err.message || 'Erro ao salvar item.';
+          } finally {
+            this.saving = false;
+          }
+        },
+
+        confirmDelete(item) {
+          this.deleteTarget = item;
+        },
+
+        async executeDelete() {
+          if (!this.deleteTarget) return;
+          this.deleting = true;
+          try {
+            const res = await fetch(`/api/items/${this.deleteTarget.id}`, { method: 'DELETE' });
+            if (!res.ok) {
+              const data = await res.json().catch(() => ({}));
+              throw new Error(data.error || 'Erro ao excluir item.');
+            }
+            this.deleteTarget = null;
+            await this.fetchItems();
+            this.showToast('Item removido.');
+          } catch (err) {
+            this.showToast(err.message || 'Erro ao excluir item.', 'error');
+          } finally {
+            this.deleting = false;
+          }
+        },
+
+        showToast(message, type = 'success') {
+          clearTimeout(this.toast.timer);
+          this.toast = {
+            show: true,
+            message,
+            type,
+            timer: setTimeout(() => { this.toast.show = false; }, 3000),
+          };
+        },
+      };
+    }
+
+    // Live Architectural House Background Canvas
+    (function initCasaCanvas() {
+      const canvas = document.getElementById('casaCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let width = 0, height = 0, dpr = 1;
+      let pointerX = 0, pointerY = 0, targetPX = 0, targetPY = 0;
+
+      const clouds = Array.from({ length: 5 }, (_, i) => ({
+        x: i * 0.24,
+        y: 0.08 + (i % 3) * 0.08,
+        scale: 0.7 + (i % 3) * 0.25,
+        speed: 0.0045 + (i % 3) * 0.002,
+      }));
+
+      const birds = Array.from({ length: 3 }, (_, i) => ({
+        x: 0.15 + i * 0.3,
+        y: 0.16 + (i % 2) * 0.09,
+        speed: 0.018 + i * 0.004,
+        phase: i * 1.9,
+      }));
+
+      const motes = Array.from({ length: 20 }, () => ({
+        x: Math.random(), y: Math.random(),
+        r: 1.5 + Math.random() * 2.2,
+        vx: (Math.random() - 0.5) * 0.007,
+        vy: -0.005 - Math.random() * 0.008,
+        phase: Math.random() * Math.PI * 2,
+        warm: Math.random() > 0.45,
+      }));
+
+      const smoke = [];
+      let smokeTimer = 0;
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resize);
+      window.addEventListener('mousemove', (e) => {
+        targetPX = (e.clientX / Math.max(width, 1) - 0.5) * 2;
+        targetPY = (e.clientY / Math.max(height, 1) - 0.5) * 2;
+      }, { passive: true });
+      resize();
+
+      function roundedRect(x, y, w, h, r) {
+        const rad = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rad);
+        ctx.arcTo(x + w, y + h, x, y + h, rad);
+        ctx.arcTo(x, y + h, x, y, rad);
+        ctx.arcTo(x, y, x + w, y, rad);
+        ctx.closePath();
+      }
+
+      function drawCloud(x, y, s) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(s, s);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+        ctx.beginPath();
+        ctx.arc(0, 0, 20, Math.PI * 0.5, Math.PI * 1.5);
+        ctx.arc(22, -11, 24, Math.PI, Math.PI * 1.88);
+        ctx.arc(50, -3, 20, Math.PI * 1.15, Math.PI * 1.9);
+        ctx.arc(66, 4, 14, Math.PI * 1.3, Math.PI * 0.5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawTree(tx, groundY, s, sway) {
+        ctx.save();
+        ctx.translate(tx, groundY);
+        ctx.rotate(sway * 0.032);
+        ctx.fillStyle = 'rgba(115, 86, 65, 0.42)';
+        roundedRect(-3.5 * s, -42 * s, 7 * s, 44 * s, 3.5 * s);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(31, 84, 68, 0.24)';
+        ctx.strokeStyle = 'rgba(20, 58, 47, 0.28)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(0, -60 * s, 24 * s, 0, Math.PI * 2);
+        ctx.arc(-16 * s, -47 * s, 16 * s, 0, Math.PI * 2);
+        ctx.arc(16 * s, -47 * s, 16 * s, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      const stars = Array.from({ length: 42 }, () => ({
+        x: Math.random(),
+        y: Math.random() * 0.68,
+        r: 0.7 + Math.random() * 1.4,
+        phase: Math.random() * Math.PI * 2,
+        speed: 1.2 + Math.random() * 2.2,
+      }));
+
+      let last = performance.now(), t = 0;
+
+      function frame(now) {
+        const dt = Math.min((now - last) / 1000, 0.05);
+        last = now;
+        if (!prefersReduced) t += dt;
+
+        pointerX += (targetPX - pointerX) * 0.04;
+        pointerY += (targetPY - pointerY) * 0.04;
+
+        const mode = window.__CASA_THEME__ || 'morning';
+        const isNight = mode === 'night';
+        const isAfternoon = mode === 'afternoon';
+
+        // Sky gradient adapts to time of day
+        const sky = ctx.createLinearGradient(0, 0, 0, height);
+        if (isNight) {
+          sky.addColorStop(0, '#09111B');
+          sky.addColorStop(0.55, '#102030');
+          sky.addColorStop(1, '#152C31');
+        } else if (isAfternoon) {
+          sky.addColorStop(0, '#F0D5BC');
+          sky.addColorStop(0.55, '#F6ECE1');
+          sky.addColorStop(1, '#E6D8C8');
+        } else {
+          sky.addColorStop(0, '#EFE7D8');
+          sky.addColorStop(0.6, '#F4EFE6');
+          sky.addColorStop(1, '#E6EEE9');
+        }
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, width, height);
+
+        // Twinkling stars at night
+        if (isNight) {
+          for (const st of stars) {
+            const a = 0.25 + (Math.sin(t * st.speed + st.phase) * 0.5 + 0.5) * 0.65;
+            ctx.fillStyle = `rgba(255, 245, 214, ${a})`;
+            ctx.beginPath();
+            ctx.arc(st.x * width, st.y * height, st.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Celestial body (sun by day/afternoon, glowing crescent moon at night)
+        const orbX = width * (isAfternoon ? 0.78 : 0.82) - pointerX * 8;
+        const orbY = height * (isAfternoon ? 0.24 : 0.14) - pointerY * 6;
+        const orbR = Math.min(width, height) * (isNight ? 0.13 : 0.17) * (1 + Math.sin(t * 0.8) * 0.06);
+        const orbG = ctx.createRadialGradient(orbX, orbY, 4, orbX, orbY, orbR);
+        if (isNight) {
+          orbG.addColorStop(0, 'rgba(245, 224, 158, 0.34)');
+          orbG.addColorStop(0.5, 'rgba(180, 206, 232, 0.12)');
+          orbG.addColorStop(1, 'rgba(180, 206, 232, 0)');
+        } else if (isAfternoon) {
+          orbG.addColorStop(0, 'rgba(242, 166, 90, 0.55)');
+          orbG.addColorStop(0.5, 'rgba(242, 181, 90, 0.18)');
+          orbG.addColorStop(1, 'rgba(242, 181, 90, 0)');
+        } else {
+          orbG.addColorStop(0, 'rgba(232, 184, 91, 0.45)');
+          orbG.addColorStop(0.55, 'rgba(232, 184, 91, 0.12)');
+          orbG.addColorStop(1, 'rgba(232, 184, 91, 0)');
+        }
+        ctx.fillStyle = orbG;
+        ctx.beginPath();
+        ctx.arc(orbX, orbY, orbR, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (isNight) {
+          ctx.save();
+          ctx.fillStyle = '#F7E7B4';
+          ctx.beginPath();
+          ctx.arc(orbX, orbY, 18, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#0D1926';
+          ctx.beginPath();
+          ctx.arc(orbX + 7, orbY - 5, 16, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Clouds
+        for (const c of clouds) {
+          if (!prefersReduced) {
+            c.x += c.speed * dt;
+            if (c.x > 1.2) c.x = -0.2;
+          }
+          ctx.save();
+          ctx.globalAlpha = isNight ? 0.22 : (isAfternoon ? 0.85 : 1);
+          drawCloud(c.x * width - pointerX * 8, c.y * height + Math.sin(t * 0.5 + c.scale * 4) * 3, c.scale * (width < 640 ? 0.72 : 1));
+          ctx.restore();
+        }
+
+        // Tiny gliding birds (day & afternoon only)
+        if (!isNight) {
+          ctx.strokeStyle = isAfternoon ? 'rgba(61, 43, 31, 0.34)' : 'rgba(20, 58, 47, 0.30)';
+          ctx.lineWidth = 1.4;
+          for (const b of birds) {
+            if (!prefersReduced) {
+              b.x += b.speed * dt;
+              if (b.x > 1.1) { b.x = -0.1; b.y = 0.12 + Math.random() * 0.14; }
+            }
+            const bx = b.x * width;
+            const by = b.y * height + Math.sin(t * 2 + b.phase) * 5;
+            const flap = Math.sin(t * 7 + b.phase) * 4;
+            ctx.beginPath();
+            ctx.moveTo(bx - 7, by + flap);
+            ctx.quadraticCurveTo(bx - 3, by - 4, bx, by);
+            ctx.quadraticCurveTo(bx + 3, by - 4, bx + 7, by + flap);
+            ctx.stroke();
+          }
+        }
+
+        // Rolling hills at bottom
+        const groundY = height - (width < 640 ? 22 : 28);
+        ctx.fillStyle = isNight ? 'rgba(20, 44, 48, 0.80)' : (isAfternoon ? 'rgba(202, 179, 152, 0.45)' : 'rgba(181, 209, 195, 0.42)');
+        ctx.beginPath();
+        ctx.moveTo(0, height);
+        ctx.lineTo(0, groundY - 46);
+        ctx.bezierCurveTo(width * 0.28, groundY - 92, width * 0.62, groundY - 12, width, groundY - 58);
+        ctx.lineTo(width, height);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = isNight ? 'rgba(16, 36, 39, 0.90)' : (isAfternoon ? 'rgba(176, 151, 125, 0.48)' : 'rgba(160, 194, 177, 0.48)');
+        ctx.beginPath();
+        ctx.moveTo(0, height);
+        ctx.lineTo(0, groundY - 18);
+        ctx.bezierCurveTo(width * 0.34, groundY - 44, width * 0.72, groundY + 4, width, groundY - 24);
+        ctx.lineTo(width, height);
+        ctx.closePath();
+        ctx.fill();
+
+        // Cozy Architectural House clearly visible at bottom-center
+        const s = width < 640 ? Math.min(width / 390, 0.92) : Math.min(width / 1000, 1.15);
+        const hW = 190 * s, hH = 112 * s;
+        const hX = width * 0.5 - hW * 0.5 - pointerX * 10;
+        const hY = groundY - hH + 4 * s - pointerY * 4;
+        const peakX = hX + hW / 2, peakY = hY - 68 * s;
+
+        // Ground shadow
+        ctx.fillStyle = isNight ? 'rgba(4, 10, 14, 0.42)' : 'rgba(20, 58, 47, 0.12)';
+        ctx.beginPath();
+        ctx.ellipse(peakX, hY + hH + 2 * s, hW * 0.66, 8 * s, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Swaying trees
+        drawTree(hX - 38 * s, hY + hH + 2 * s, s * 0.9, Math.sin(t * 1.1));
+        drawTree(hX + hW + 38 * s, hY + hH + 2 * s, s * 0.78, Math.sin(t * 0.95 + 1.5));
+
+        // Chimney
+        const cX = hX + hW * 0.71, cY = peakY + 10 * s, cW = 22 * s, cH = 50 * s;
+        ctx.fillStyle = isNight ? 'rgba(130, 62, 44, 0.72)' : 'rgba(196, 90, 59, 0.42)';
+        ctx.strokeStyle = isNight ? 'rgba(224, 122, 87, 0.6)' : 'rgba(148, 60, 35, 0.62)';
+        ctx.lineWidth = 1.6;
+        roundedRect(cX, cY, cW, cH, 3 * s);
+        ctx.fill();
+        ctx.stroke();
+
+        // Chimney smoke
+        smokeTimer += dt;
+        if (!prefersReduced && smokeTimer > 0.55) {
+          smokeTimer = 0;
+          smoke.push({
+            x: cX + cW / 2, y: cY - 5 * s,
+            r: 5 * s, maxR: (20 + Math.random() * 14) * s,
+            life: 0, maxLife: 4.2 + Math.random() * 1.2,
+            drift: (18 + Math.random() * 18) * s, wob: Math.random() * 6,
+          });
+        }
+        for (let i = smoke.length - 1; i >= 0; i--) {
+          const p = smoke[i];
+          p.life += dt;
+          if (p.life >= p.maxLife) { smoke.splice(i, 1); continue; }
+          const k = p.life / p.maxLife;
+          const px = p.x + p.drift * k + Math.sin(t * 1.6 + p.wob) * 6 * s * k;
+          const py = p.y - 105 * s * (1 - Math.pow(1 - k, 2));
+          ctx.fillStyle = isNight
+            ? `rgba(210, 224, 238, ${(1 - k) * 0.28})`
+            : `rgba(255, 255, 255, ${(1 - k) * 0.58})`;
+          ctx.beginPath();
+          ctx.arc(px, py, p.r + (p.maxR - p.r) * k, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // House body
+        ctx.fillStyle = isNight ? 'rgba(30, 44, 58, 0.94)' : 'rgba(255, 253, 249, 0.94)';
+        ctx.strokeStyle = isNight ? 'rgba(180, 206, 224, 0.42)' : 'rgba(20, 58, 47, 0.52)';
+        ctx.lineWidth = 1.9;
+        roundedRect(hX, hY, hW, hH, 8 * s);
+        ctx.fill();
+        ctx.stroke();
+
+        // Roof
+        ctx.fillStyle = isNight ? 'rgba(116, 56, 42, 0.85)' : 'rgba(196, 90, 59, 0.36)';
+        ctx.strokeStyle = isNight ? 'rgba(224, 122, 87, 0.7)' : 'rgba(148, 60, 35, 0.72)';
+        ctx.lineWidth = 2.2;
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(hX - 18 * s, hY + 8 * s);
+        ctx.lineTo(peakX, peakY);
+        ctx.lineTo(hX + hW + 18 * s, hY + 8 * s);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Attic window
+        const atticGlow = (isNight ? 0.82 : 0.55) + Math.sin(t * 1.5) * 0.16;
+        ctx.fillStyle = `rgba(245, 204, 112, ${atticGlow})`;
+        ctx.strokeStyle = isNight ? 'rgba(245, 224, 168, 0.65)' : 'rgba(20, 58, 47, 0.52)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(peakX, hY - 24 * s, 11 * s, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Front door
+        const dW = 34 * s, dH = 52 * s;
+        ctx.fillStyle = isNight ? 'rgba(36, 90, 74, 0.92)' : 'rgba(20, 58, 47, 0.78)';
+        roundedRect(peakX - dW / 2, hY + hH - dH, dW, dH, 16 * s);
+        ctx.fill();
+        ctx.fillStyle = '#F5CC70';
+        ctx.beginPath();
+        ctx.arc(peakX + dW / 2 - 8 * s, hY + hH - dH * 0.45, 2.5 * s, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Glowing windows (extra warm halo at night)
+        function drawWin(wx, wy, ww, wh, off) {
+          const g = (isNight ? 0.85 : (isAfternoon ? 0.68 : 0.50)) + Math.sin(t * 1.4 + off) * 0.15;
+          const haloR = ww * (isNight ? 1.8 : 1.15);
+          const hg = ctx.createRadialGradient(wx + ww / 2, wy + wh / 2, 2, wx + ww / 2, wy + wh / 2, haloR);
+          hg.addColorStop(0, `rgba(245, 204, 112, ${isNight ? g * 0.62 : g * 0.42})`);
+          hg.addColorStop(1, 'rgba(245, 204, 112, 0)');
+          ctx.fillStyle = hg;
+          ctx.beginPath();
+          ctx.arc(wx + ww / 2, wy + wh / 2, haloR, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = `rgba(245, 204, 112, ${g})`;
+          ctx.strokeStyle = isNight ? 'rgba(245, 224, 168, 0.68)' : 'rgba(20, 58, 47, 0.55)';
+          ctx.lineWidth = 1.5;
+          roundedRect(wx, wy, ww, wh, 6 * s);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.strokeStyle = isNight ? 'rgba(30, 44, 58, 0.45)' : 'rgba(20, 58, 47, 0.32)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(wx + ww / 2, wy);
+          ctx.lineTo(wx + ww / 2, wy + wh);
+          ctx.moveTo(wx, wy + wh / 2);
+          ctx.lineTo(wx + ww, wy + wh / 2);
+          ctx.stroke();
+        }
+        drawWin(hX + 22 * s, hY + 30 * s, 34 * s, 36 * s, 0);
+        drawWin(hX + hW - 56 * s, hY + 30 * s, 34 * s, 36 * s, 1.4);
+
+        // Ambient floating motes / golden fireflies at night
+        for (const m of motes) {
+          if (!prefersReduced) {
+            m.x += m.vx * dt;
+            m.y += m.vy * dt;
+            if (m.y < -0.04) { m.y = 1.04; m.x = Math.random(); }
+            if (m.x < -0.04) m.x = 1.04;
+            if (m.x > 1.04) m.x = -0.04;
+          }
+          const a = (isNight ? 0.38 : 0.25) + Math.sin(t * 1.9 + m.phase) * 0.2;
+          ctx.fillStyle = isNight
+            ? `rgba(245, 204, 112, ${a})`
+            : (m.warm ? `rgba(196, 90, 59, ${a})` : `rgba(20, 58, 47, ${a})`);
+          ctx.beginPath();
+          ctx.arc(m.x * width, m.y * height, m.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (!prefersReduced) requestAnimationFrame(frame);
+      }
+
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>
