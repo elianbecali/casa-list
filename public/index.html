@@ -284,6 +284,19 @@
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Share list button -->
+        <button
+          @click="shareList()"
+          title="Compartilhar lista"
+          aria-label="Compartilhar lista"
+          class="w-11 h-11 rounded-full flex items-center justify-center pressable cursor-pointer border"
+          style="background: var(--pill-bg); color: var(--ink); border-color: var(--line); backdrop-filter: blur(8px);"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z" />
+          </svg>
+        </button>
+
         <!-- Theme cycle button (auto follows clock, tap to preview Manhã/Tarde/Noite) -->
         <button
           @click="cycleTheme()"
@@ -368,8 +381,8 @@
           </span>
         </div>
 
-        <!-- Savings indicator pill -->
-        <div class="mt-4">
+        <!-- Savings & Remaining indicator pills -->
+        <div class="mt-4 flex flex-wrap items-center gap-2">
           <span
             class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tabular-nums"
             :style="savingsSummary.hasData
@@ -391,6 +404,14 @@
               <span>Economia aparece após a 1ª compra</span>
             </template>
           </span>
+
+          <span
+            x-show="items.length > 0"
+            x-cloak
+            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tabular-nums"
+            style="background: rgba(255, 255, 255, 0.12); color: rgba(255,255,255,0.92); border: 1px solid rgba(255,255,255,0.14);"
+            x-text="pendingCount > 0 ? 'Falta ~ ' + formatBRL(remainingEstimate) : 'Tudo comprado!'"
+          ></span>
         </div>
 
         <!-- Progress Bar -->
@@ -1274,6 +1295,34 @@
           return this.items
             .filter(i => i.purchased && i.actual_price !== null)
             .reduce((sum, i) => sum + Number(i.actual_price || 0), 0);
+        },
+
+        get remainingEstimate() {
+          return this.items
+            .filter(i => !i.purchased)
+            .reduce((sum, i) => sum + this.getReferenceEstimate(i), 0);
+        },
+
+        async shareList() {
+          const shareData = {
+            title: 'Casa de Jeicilene & Elian',
+            text: 'Nossa lista de metas e compras da casa:',
+            url: window.location.href,
+          };
+          if (navigator.share) {
+            try {
+              await navigator.share(shareData);
+              return;
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+            }
+          }
+          try {
+            await navigator.clipboard.writeText(window.location.href);
+            this.showToast('Link copiado!');
+          } catch {
+            this.showToast('Não foi possível copiar o link.', 'error');
+          }
         },
 
         get savingsSummary() {
