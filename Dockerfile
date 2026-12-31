@@ -1,7 +1,7 @@
 FROM node:20-alpine
 
-# Dependências de compilação para módulos nativos (better-sqlite3)
-RUN apk add --no-cache python3 make g++
+# Dependências de compilação para módulos nativos (better-sqlite3) + curl para healthcheck do Coolify
+RUN apk add --no-cache python3 make g++ curl
 
 WORKDIR /app
 
